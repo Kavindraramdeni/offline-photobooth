@@ -1,0 +1,38 @@
+directories:
+  output: dist-electron
+  buildResources: build-resources
+appId: com.kriatech.photobooth
+productName: PhotoBooth Kiosk
+copyright: Copyright © 2024 Kria Tech
+files:
+  - filter:
+      - dist/**
+      - electron/**
+      - server/**
+      - public/**
+      - node_modules/**
+      - '!node_modules/.cache'
+      - '!**/*.map'
+extraResources: []
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build-resources/icon.ico
+nsis:
+  oneClick: true
+  perMachine: true
+  allowElevation: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: PhotoBooth Kiosk
+linux:
+  target: AppImage
+  icon: build-resources/icon.png
+  category: Utility
+mac:
+  target: dmg
+  icon: build-resources/icon.icns
+  category: public.app-category.utilities
+electronVersion: 28.3.3

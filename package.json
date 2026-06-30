@@ -1,0 +1,78 @@
+{
+  "name": "photobooth-kiosk",
+  "version": "1.0.0",
+  "description": "Professional Photo Booth Kiosk Application — Kria Tech",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -n VITE,ELECTRON -c cyan,yellow \"vite\" \"wait-on http://localhost:5173 && cross-env ELECTRON_DEV=true electron .\"",
+    "build": "vite build",
+    "package": "vite build && electron-builder",
+    "server:only": "node server/index.js",
+    "lint": "eslint src --ext .jsx,.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "framer-motion": "^11.0.8",
+    "multer": "^1.4.5-lts.1",
+    "qrcode": "^1.5.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "uuid": "^9.0.1",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "concurrently": "^8.2.2",
+    "cross-env": "^10.1.0",
+    "electron": "^28.2.3",
+    "electron-builder": "^24.9.1",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "vite": "^5.1.4",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.kriatech.photobooth",
+    "productName": "PhotoBooth Kiosk",
+    "copyright": "Copyright © 2024 Kria Tech",
+    "directories": {
+      "output": "dist-electron",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "server/**",
+      "public/**",
+      "node_modules/**",
+      "!node_modules/.cache",
+      "!**/*.map"
+    ],
+    "extraResources": [],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build-resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PhotoBooth Kiosk"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build-resources/icon.png",
+      "category": "Utility"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build-resources/icon.icns",
+      "category": "public.app-category.utilities"
+    }
+  }
+}

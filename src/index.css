@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Kria Tech Brand Variables ───────────────────────────────────── */
+:root {
+  /* Background — warm linen cream (from logo background) */
+  --bg:           #EDE4D8;
+  --bg-2:         #F5EBE0;
+  --bg-gradient:  linear-gradient(145deg, #F5EBE0 0%, #EDE4D8 50%, #E3D4C2 100%);
+
+  /* Glass panels — frosted acrylic (from logo card) */
+  --glass:        rgba(255, 252, 248, 0.52);
+  --glass-strong: rgba(255, 252, 248, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.68);
+  --glass-shadow: 0 8px 40px rgba(80, 20, 20, 0.12), inset 0 1px 0 rgba(255,255,255,0.8);
+  --glass-shadow-deep: 0 16px 64px rgba(80, 20, 20, 0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+
+  /* Kria Tech Crimson (from logo mark colour) */
+  --crimson:       #7A1818;
+  --crimson-light: #A52222;
+  --crimson-pale:  #C04848;
+  --crimson-dim:   #5E1212;
+  --crimson-glow:  rgba(122, 24, 24, 0.15);
+  --crimson-tint:  rgba(122, 24, 24, 0.08);
+
+  /* Text — dark crimson on cream */
+  --text:          #2D0808;
+  --text-mid:      rgba(45, 8, 8, 0.65);
+  --text-muted:    rgba(45, 8, 8, 0.38);
+  --text-faint:    rgba(45, 8, 8, 0.22);
+
+  /* Status */
+  --success:  #3A7D54;
+  --danger:   #C53030;
+  --info:     #2C5F8A;
+}
+
+/* ── Base ───────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+html, body, #root {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Frosted glass utilities ────────────────────────────────────── */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-deep);
+}
+
+.glass-subtle {
+  background: rgba(255, 252, 248, 0.30);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.50);
+}
+
+/* ── Grain overlay ──────────────────────────────────────────────── */
+.grain::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9999; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ── Screen ─────────────────────────────────────────────────────── */
+.screen {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+  background: var(--bg-gradient);
+}
+
+/* ── Crimson shimmer text ───────────────────────────────────────── */
+.text-crimson-shimmer {
+  background: linear-gradient(90deg, var(--crimson-dim) 0%, var(--crimson-light) 40%, var(--crimson) 50%, var(--crimson-light) 60%, var(--crimson-dim) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* ── Touch buttons ──────────────────────────────────────────────── */
+.btn-touch {
+  position: relative; overflow: hidden; cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-user-select: none; user-select: none;
+}
+.btn-touch:active { transform: scale(0.96); }
+
+/* Primary crimson button */
+.btn-primary {
+  background: var(--crimson);
+  color: #FFF8F4;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none; outline: none; border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(122,24,24,0.35);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.btn-primary:hover { background: var(--crimson-light); box-shadow: 0 6px 28px rgba(122,24,24,0.45); }
+.btn-primary:active { transform: scale(0.97); }
+
+/* Ghost button */
+.btn-ghost {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--crimson);
+  font-family: 'Syne', sans-serif; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid rgba(122,24,24,0.25);
+  outline: none; border-radius: 8px;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.btn-ghost:hover { border-color: var(--crimson); background: rgba(255,252,248,0.7); }
+.btn-ghost:active { transform: scale(0.97); }
+
+/* ── 4×6 frame ──────────────────────────────────────────────────── */
+.frame-4x6 {
+  aspect-ratio: 4/6; overflow: hidden;
+  position: relative; border-radius: 4px;
+}
+
+/* ── Corner markers ─────────────────────────────────────────────── */
+.corner-marker {
+  position: absolute; width: 20px; height: 20px;
+  border-color: var(--crimson); border-style: solid; pointer-events: none;
+}
+.corner-marker.tl { top:0; left:0;   border-width: 2px 0 0 2px; }
+.corner-marker.tr { top:0; right:0;  border-width: 2px 2px 0 0; }
+.corner-marker.bl { bottom:0; left:0;  border-width: 0 0 2px 2px; }
+.corner-marker.br { bottom:0; right:0; border-width: 0 2px 2px 0; }
+
+/* ── Animations ─────────────────────────────────────────────────── */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes particle-float {
+  0%   { transform: translateY(100vh) rotate(0deg);   opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(200vh); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Photo editor ───────────────────────────────────────────────── */
+.photo-editor-frame {
+  touch-action: none; cursor: grab; overflow: hidden; position: relative;
+}
+.photo-editor-frame:active { cursor: grabbing; }
+.photo-editor-frame img {
+  position: absolute; transform-origin: center center;
+  will-change: transform; pointer-events: none;
+  user-select: none; -webkit-user-drag: none; max-width: none;
+}
+
+/* ── Print animation ────────────────────────────────────────────── */
+@keyframes pb-paper { 0%{transform:translateY(0)} 100%{transform:translateY(50px)} }
+@keyframes pb-scan  { 0%{top:2px;opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{top:50px;opacity:0} }
+@keyframes pb-led   { 0%,100%{opacity:1} 50%{opacity:0.15} }
+.pb-paper { animation: pb-paper 1.6s ease-in-out infinite alternate; }
+.pb-scan  { animation: pb-scan 1.6s linear infinite; position:absolute; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,rgba(122,24,24,0.8),transparent); }
+.pb-led   { animation: pb-led 1s ease-in-out infinite; }
